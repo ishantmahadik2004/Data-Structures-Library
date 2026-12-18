@@ -1,0 +1,33 @@
+# ========================
+# C & C++ Compiled Files
+# ========================
+*.o
+*.obj
+*.exe
+*.out
+*.app
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.dSYM/
+
+# ========================
+# Java Compiled Files
+# ========================
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+hs_err_pid*
+
+# ========================
+# IDE & OS Files (VS Code, Windows, Mac)
+# ========================
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
