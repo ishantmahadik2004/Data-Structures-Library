@@ -58,12 +58,49 @@ void InsertLast(PPNODE first, int iNo)
 
 void DeleteFirst(PPNODE first)
 {
+    PNODE temp = NULL;
+
+    if(*first == NULL)                  //If linkedlist is empty
+    {
+        return;
+    }
+    else if((*first)->next == NULL)     //If linkedlist contains 1 node
+    {
+        free(*first);
+        *first = NULL;
+    }
+    else                                //If linkedlist contains more than 1 node
+    {
+        temp = *first;
+        *first = (*first)->next;
+        free(temp);
+    }
 
 }
 
 void DeleteLast(PPNODE first)
 {
+    PNODE temp = NULL;
 
+    if(*first == NULL)                  //If linkedlist is empty
+    {
+        return;
+    }
+    else if((*first)->next == NULL)     //If linkedlist contains 1 node
+    {
+        free(*first);
+        *first = NULL;
+    }
+    else                                //If linkedlist contains more than 1 node
+    {
+        temp = *first;
+        while(temp->next->next != NULL)
+        {
+            temp = temp->next;
+        }
+        free(temp->next);
+        temp->next = NULL;
+    }
 }
 
 void Display(PNODE first)
@@ -90,12 +127,82 @@ int Count (PNODE first)
 
 void InsertAtPos(PPNODE first, int iPos, int iNo)
 {
+    int iSize = 0, i = 0;
+    PNODE temp = NULL;
+    PNODE newn = NULL;
 
+    iSize = Count(*first);
+
+    //Filter
+    if((iPos < 1) || (iPos > iSize + 1))
+    {
+        printf("Error: Invalid Position");
+
+        return;
+    }
+
+    if(iPos == 1)
+    {
+        InsertFirst(first, iNo);
+    }
+    else if(iPos == iSize + 1)
+    {
+        InsertLast(first, iNo);
+    }
+    else
+    {
+        temp = *first;
+        newn = (PNODE)malloc(sizeof(NODE));
+
+        newn->data = iNo;
+        newn->next = NULL;
+
+        for(i = 1; i < iPos - 1; i++)
+        {
+            temp = temp->next;
+        }
+
+        newn->next = temp->next;
+        temp->next = newn;
+    }
 }
 
 void DeleteAtPos(PPNODE first, int iPos)
 {
+    int iSize = 0, i = 0;
+    PNODE temp = NULL;
+    PNODE target = NULL;
 
+    iSize = Count(*first);
+
+    //filter
+    if((iPos < 1) || (iPos > iSize))
+    {
+        printf("Error: Invalid Position");
+
+        return;
+    }
+
+    if(iPos == 1)
+    {
+        DeleteFirst(first);
+    }
+    else if(iPos == iSize)
+    {
+        DeleteLast(first);
+    }
+    else
+    {
+        temp = *first;
+        for(i = 1; i < iPos - 1; i++)
+        {
+            temp = temp->next;
+        }
+        target = temp->next;
+
+        temp->next = temp->next->next;          //temp->next =  target->next
+        free(target);
+    }
 }
 
 int main()
@@ -106,16 +213,43 @@ int main()
     InsertFirst(&head, 51);
     InsertFirst(&head, 21);
     InsertFirst(&head, 11);
-
     Display(head);
 
     iRet = Count(head);
     printf("Number of nodes in linked list are: %d\n",iRet);
 
+
     InsertLast(&head, 101);
     InsertLast(&head, 111);
     InsertLast(&head, 121);
+    Display(head);
 
+    iRet = Count(head);
+    printf("Number of nodes in linked list are: %d\n",iRet);
+
+
+    //DeleteFirst(&head);
+    // Display(head);
+
+    // iRet = Count(head);
+    // printf("Number of nodes in linked list are: %d\n",iRet);
+
+
+    // DeleteLast(&head);
+    // Display(head);
+
+    // iRet = Count(head);
+    // printf("Number of nodes in linked list are: %d\n",iRet);
+
+
+    InsertAtPos(&head, 5, 151);
+    Display(head);
+
+    iRet = Count(head);
+    printf("Number of nodes in linked list are: %d\n",iRet);
+
+
+    DeleteAtPos(&head, 5);
     Display(head);
 
     iRet = Count(head);
