@@ -47,6 +47,7 @@ class SinglyLinearLinkedList
         void InsertLast(int iNo)
         {
             PNODE newn = NULL;
+            PNODE temp = NULL;
 
             newn = new NODE;
 
@@ -59,29 +60,141 @@ class SinglyLinearLinkedList
             }
             else                                            //If LinkedList contains atleast 1 node
             {
-
+                temp = first;
+                while(temp->next != NULL)
+                {
+                    temp = temp->next;
+                }
+                temp->next = newn;
             }
-
+            iCount++;
         }
 
-        void InsertAtLast(int iNo)
+        void InsertAtPos(int iNo, int iPos)
         {
+            int i = 0;
+            PNODE newn = NULL;
+            PNODE temp = NULL;
 
+            //Filter
+            if((iPos < 1) || (iPos > iCount + 1))
+            {
+                cout<<"Error: Invalid Position \n";
+
+                return;
+            }
+
+            if(iPos == 1)
+            {
+                InsertFirst(iNo);
+            }
+            else if(iPos == iCount + 1)
+            {
+                InsertLast(iNo);
+            }
+            else
+            {
+                temp = first;
+                newn = new NODE;
+
+                newn->data = iNo;
+                newn->next = NULL;
+                for(i = 1; i < iPos - 1; i++)
+                {
+                    temp = temp->next;
+                }
+                newn->next = temp->next;
+                temp->next = newn;
+                iCount++;
+            }
         }
 
         void DeleteFirst()
         {
+            PNODE temp = NULL;
 
+            if(first == NULL)                               //If LinkedList is empty
+            {
+                return;
+            }
+            else if(first->next == NULL)                    //If LinkedList contains 1 node
+            {
+                delete first;
+                first = NULL;
+                iCount--;
+            }
+            else                                            //If LinkedList contains more than 1 node
+            {
+                temp = first;
+                first = first->next;
+                delete temp;
+                iCount--;
+            }
         }
 
         void DeleteLast()
         {
+           PNODE temp = NULL;
             
+            if(first == NULL)                               //If LinkedList is empty
+            {
+                return;
+            }
+            else if(first->next == NULL)                    //If LinkedList contains 1 node
+            {
+                delete first;
+                first = NULL;
+                iCount--;
+            }
+            else                                            //If LinkedList contains more than 1 node
+            {
+                temp = first;
+                while(temp->next->next != NULL)
+                {
+                    temp = temp->next;
+                }
+                delete temp->next;
+                temp->next = NULL;
+                iCount--;
+            } 
         }
 
         void DeleteAtPos(int iPos)
         {
+            int i = 0;
+            PNODE temp = NULL;
+            PNODE target = NULL;
             
+            //Filter
+            if((iPos < 1) || (iPos > iCount))
+            {
+                cout<<"Error: Invalid Position \n";
+
+                return;
+            }
+
+            if(iPos == 1)
+            {
+                DeleteFirst();
+            }
+            else if(iPos == iCount)
+            {
+                DeleteLast();
+            }
+            else
+            {
+                temp = first;
+
+                for(i = 1; i < iPos - 1; i++)
+                {
+                    temp = temp->next;
+                }
+                target = temp->next;
+
+                temp->next = temp->next->next;              //temp->next = target->next
+                delete target;
+                iCount--;
+            }
         }
 
         void Display()
@@ -118,5 +231,41 @@ int main()
     iRet = obj.Count();
     cout<<"Number of nodes are: "<<iRet<<endl;
 
+
+    obj.InsertLast(101);
+    obj.InsertLast(111);
+    obj.InsertLast(121);
+    obj.Display();
+
+    iRet = obj.Count();
+    cout<<"Number of nodes are: "<<iRet<<endl;
+
+
+    // obj.DeleteFirst();
+    // obj.Display();
+
+    // iRet = obj.Count();
+    // cout<<"Number of nodes are: "<<iRet<<endl;
+
+
+    // obj.DeleteLast();
+    // obj.Display();
+
+    // iRet = obj.Count();
+    // cout<<"Number of nodes are: "<<iRet<<endl;
+
+
+    obj.InsertAtPos(105, 5);
+    obj.Display();
+
+    iRet = obj.Count();
+    cout<<"Number of nodes are: "<<iRet<<endl;
+
+
+    obj.DeleteAtPos(5);
+    obj.Display();
+
+    iRet = obj.Count();
+    cout<<"Number of nodes are: "<<iRet<<endl;
     return 0;
 }
