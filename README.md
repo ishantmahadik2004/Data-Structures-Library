@@ -1,8 +1,8 @@
 # Data-Structures-Library
 
-![C](https://shields.io)
-![C++](https://shields.io)
-![Java](https://shields.io)
+![C](https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white)
+![C++](https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=c%2B%2B&logoColor=white)
+![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
 
 A comprehensive library of **Data Structures** implemented from scratch in **C**, **C++**, and **Java**. This repository focuses on writing clean, modular, and well-structured code across all three languages—demonstrating procedural pointer-based implementations in C, object-oriented implementations in C++, and class-based implementations in Java.
 
