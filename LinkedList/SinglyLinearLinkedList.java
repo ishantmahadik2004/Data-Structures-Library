@@ -232,7 +232,6 @@ class SinglyLinearLinkedList {
         // System.out.println("Number of nodes are: "+iRet);
 
 
-
         obj.InsertAtPos(105, 5);
         obj.Display();
 
