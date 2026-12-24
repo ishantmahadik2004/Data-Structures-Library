@@ -102,17 +102,78 @@ class SinglyLL
 
     public void DeleteFirst()
     {
-
+        if(first == null)                           //If LinkedList is empty
+        {
+            return;
+        }
+        else if(first.next == null)                 //If LinkedList contains 1 node
+        {
+            first = null;
+            iCount--;
+        }
+        else                                        //If LinkedList contains more than 1 node
+        {
+            first = first.next;
+            iCount--;
+        }
     }
 
     public void DeleteLast()
     {
-        
+        node temp = null;
+
+        if(first == null)                           //If LinkedList is empty
+        {
+            return;
+        }
+        else if(first.next == null)                 //If LinkedList contains 1 node
+        {
+            first = null;
+            iCount--;
+        }
+        else                                        //If LinkedList contains more than 1 node
+        {
+            temp = first;
+            while(temp.next.next != null)
+            {
+                temp = temp.next;
+            }
+            temp.next = null;
+            iCount--;
+        }   
     }
 
-    public void DeleteAtPos()
+    public void DeleteAtPos(int iPos)
     {
-        
+        int i = 0;
+        node temp = null;
+
+        //Filter
+        if((iPos < 1) || (iPos > iCount))
+        {
+            System.out.println("Error: Invalid Position");
+
+            return;
+        }
+
+        if(iPos == 1)
+        {
+            DeleteFirst();
+        }
+        else if(iPos == iCount)
+        {
+            DeleteLast();
+        }
+        else
+        {
+            temp = first;
+            for(i = 1; i < iPos - 1; i++)
+            {
+                temp = temp.next;
+            }
+            temp.next = temp.next.next;
+            iCount--;
+        }
     }
 
     public void Display()
@@ -157,7 +218,29 @@ class SinglyLinearLinkedList {
         System.out.println("Number of nodes are: "+iRet);
 
 
+        // obj.DeleteFirst();
+        // obj.Display();
+
+        // iRet = obj.Count();
+        // System.out.println("Number of nodes are: "+iRet);
+
+
+        // obj.DeleteLast();
+        // obj.Display();
+
+        // iRet = obj.Count();
+        // System.out.println("Number of nodes are: "+iRet);
+
+
+
         obj.InsertAtPos(105, 5);
+        obj.Display();
+
+        iRet = obj.Count();
+        System.out.println("Number of nodes are: "+iRet);
+
+
+        obj.DeleteAtPos( 5);
         obj.Display();
 
         iRet = obj.Count();
