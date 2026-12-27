@@ -1,0 +1,282 @@
+#include<stdio.h>
+#include<stdlib.h>
+
+#pragma pack(1)
+struct node
+{
+    int data;
+    struct node *next;
+};
+
+typedef struct node NODE;
+typedef struct node *PNODE;
+typedef struct node **PPNODE;
+
+void InsertFirst(PPNODE first, PPNODE last, int iNo)
+{
+    PNODE newn = NULL;
+
+    newn = (PNODE)malloc(sizeof(NODE));
+
+    newn->data = iNo;
+    newn->next =NULL;
+
+    if((*first == NULL) && (*last == NULL))                                  //If LinkedList is empty
+    {
+        *first = newn;
+        *last = newn;
+    }
+    else                                                                    //If LinkedList contains atleast 1 node
+    {
+        newn->next = *first;
+        *first = newn;
+    }
+    (*last)->next = *first;
+}
+
+void InsertLast(PPNODE first, PPNODE last, int iNo)
+{
+    PNODE newn = NULL;
+
+    newn = (PNODE)malloc(sizeof(NODE));
+
+    newn->data = iNo;
+    newn->next =NULL;
+
+    if((*first == NULL) && (*last == NULL))                                  //If LinkedList is empty
+    {
+        *first = newn;
+        *last = newn;
+    }
+    else                                                                    //If LinkedList contains atleast 1 node
+    {
+        (*last)->next = newn;
+        *last = newn;
+    }
+    (*last)->next = *first;
+}
+
+void DeleteFirst(PPNODE first, PPNODE last)
+{
+    //PNODE temp = NULL
+
+    if((*first == NULL) && (*last == NULL))                                 //If LinkedList is empty
+    {
+        return;
+    }
+    else if(*first == *last)                                                //If LinkedList contains 1 node
+    {
+        free(*first);
+        *first = NULL;
+        *last = NULL;
+    }
+    else                                                                    //If LinedList contains more than 1 node
+    {
+        //temp = *first
+        *first = (*first)->next;                        
+        free((*last)->next);                                //free(temp)                       
+        (*last)->next = *first;
+    }
+}
+
+void DeleteLast(PPNODE first, PPNODE last)
+{
+    PNODE temp = NULL;
+
+    if((*first == NULL) && (*last == NULL))                                 //If LinkedList is empty
+    {
+        return;
+    }
+    else if(*first == *last)                                                //If LinkedList contains 1 node
+    {
+        free(*first);
+        *first = NULL;
+        *last = NULL;
+    }
+    else                                                                    //If LinedList contains more than 1 node
+    {
+        temp = *first;
+        while(temp->next != *last)
+        {
+            temp = temp->next;
+        }
+        free(*last);
+        *last = temp;
+        (*last)->next = *first;
+    }
+}
+
+void Display(PNODE first, PNODE last)
+{
+    //Filter
+    if((first == NULL) && (last == NULL))
+    {
+        printf("Linked List is empty \n");
+
+        return;
+    }
+    do
+    {
+        printf("| %d | -> ",first->data);
+        first = first->next;
+    }
+    while(first != last->next);
+
+    printf("\n");
+}
+
+int Count(PNODE first, PNODE last)
+{
+    int iCount = 0;
+
+    //Filter
+    if((first == NULL) && (last == NULL))
+    {
+        printf("Linked List is empty \n");
+
+        return 0;
+    }
+    do
+    {
+        iCount++;
+        first = first->next;
+    }
+    while(first != last->next);
+
+    return iCount;
+}
+
+void InsertAtPos(PPNODE first, PPNODE last, int iNo, int iPos)
+{
+    int i =  0, iSize = 0;
+    PNODE newn = NULL;
+    PNODE temp = NULL;
+
+    iSize = Count(*first, *last);
+
+    //Filter
+    if((iPos < 1) || (iPos > iSize + 1))
+    {
+        printf("Error: Invalid Position");
+
+        return;
+    }
+
+    if(iPos == 1)
+    {
+        InsertFirst(first, last, iNo);
+    }
+    else if(iPos == iSize + 1)
+    {
+        InsertLast(first, last, iNo);
+    }
+    else
+    {
+        temp = *first;
+
+        newn = (PNODE)malloc(sizeof(NODE));
+
+        newn->data = iNo;
+        newn->next = NULL;
+
+        for(i = 1; i < iPos - 1; i++)
+        {
+            temp = temp->next;
+        }
+        newn->next = temp->next;
+        temp->next = newn;
+    }
+}
+
+void DeleteAtPos(PPNODE first, PPNODE last, int iPos)
+{
+    int i =  0, iSize = 0;
+    PNODE temp = NULL;
+    PNODE target = NULL;
+
+    iSize = Count(*first, *last);
+
+    //Filter
+    if((iPos < 1) || (iPos > iSize))
+    {
+        printf("Error: Invalid Position");
+
+        return;
+    }
+
+    if(iPos == 1)
+    {
+        DeleteFirst(first, last);
+    }
+    else if(iPos == iSize + 1)
+    {
+        DeleteLast(first, last);
+    }
+    else
+    {
+        temp = *first;
+        for(i = 1; i < iPos -1; i++)
+        {
+            temp = temp->next;
+        }
+        target = temp->next;
+
+        temp->next = temp->next->next;
+        free(target);                               //free(temp->next)
+    }
+    
+}
+
+int main()
+{
+    PNODE head = NULL;
+    PNODE tail = NULL;
+    int iRet = 0;  
+
+    InsertFirst(&head, &tail, 51);
+    InsertFirst(&head, &tail, 21);
+    InsertFirst(&head, &tail, 11);
+    Display(head, tail);
+
+    iRet = Count(head, tail);
+    printf("Number of node are: %d\n",iRet);
+
+
+    InsertLast(&head, &tail, 101);
+    InsertLast(&head, &tail, 111);
+    InsertLast(&head, &tail, 121);
+    Display(head, tail);
+
+    iRet = Count(head, tail);
+    printf("Number of node are: %d\n",iRet);
+
+
+    // DeleteFirst(&head, &tail);
+    // Display(head, tail);
+
+    // iRet = Count(head, tail);
+    // printf("Number of node are: %d\n",iRet);
+
+
+    // DeleteLast(&head, &tail);
+    // Display(head, tail);
+
+    // iRet = Count(head, tail);
+    // printf("Number of node are: %d\n",iRet);
+
+
+    InsertAtPos(&head, &tail, 105, 5);
+    Display(head, tail);
+
+    iRet = Count(head, tail);
+    printf("Number of node are: %d\n",iRet);
+
+
+    DeleteAtPos(&head, &tail, 5);
+    Display(head, tail);
+
+    iRet = Count(head, tail);
+    printf("Number of node are: %d\n",iRet);
+
+    return EXIT_SUCCESS;
+}
