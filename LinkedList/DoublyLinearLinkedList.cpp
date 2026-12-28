@@ -30,7 +30,7 @@ class DoublyLinearLinkedList
         {
             PNODE newn = NULL;
 
-            newn = new node;
+            newn = new NODE;
 
             newn->data = iNo;
             newn->next = NULL;
@@ -54,7 +54,7 @@ class DoublyLinearLinkedList
             PNODE newn = NULL;
             PNODE temp = NULL;
 
-            newn = new node;
+            newn = new NODE;
 
             newn->data = iNo;
             newn->next = NULL;
@@ -102,7 +102,7 @@ class DoublyLinearLinkedList
             }
             else
             {
-                newn = new node;
+                newn = new NODE;
 
                 newn->data = iNo;
                 newn->next = NULL;
