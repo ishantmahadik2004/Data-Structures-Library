@@ -72,7 +72,7 @@ class SinglyLL
         //Filter
         if((iPos < 1) || (iPos > iCount + 1))
         {
-            System.out.println("Error: Inavlid Position");
+            System.out.println("Error: Invalid Position");
 
             return;
         }
