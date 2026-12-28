@@ -31,7 +31,7 @@ class SinglyCircularLinkedList
         {
             PNODE newn = NULL;
 
-            newn = new node;
+            newn = new NODE;
 
             newn->data = iNo;
             newn->next = NULL;
@@ -54,7 +54,7 @@ class SinglyCircularLinkedList
         {
            PNODE newn = NULL;
 
-            newn = new node;
+            newn = new NODE;
 
             newn->data = iNo;
             newn->next = NULL;
@@ -98,7 +98,7 @@ class SinglyCircularLinkedList
             else
             {
                 temp = first;
-                newn = new node;
+                newn = new NODE;
 
                 newn->data = iNo;
                 newn->next = NULL;
