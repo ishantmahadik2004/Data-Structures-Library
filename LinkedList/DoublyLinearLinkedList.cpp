@@ -1,6 +1,7 @@
 #include <iostream>
 using namespace std;
 
+#pragma pack(1)
 struct node
 {
     int data;
@@ -11,6 +12,7 @@ struct node
 typedef struct node NODE;
 typedef struct node *PNODE;
 
+#pragma pack(1)
 class DoublyLinearLinkedList
 {
     public:
