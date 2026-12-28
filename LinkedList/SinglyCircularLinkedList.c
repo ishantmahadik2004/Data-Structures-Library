@@ -208,7 +208,7 @@ void DeleteAtPos(PPNODE first, PPNODE last, int iPos)
     {
         DeleteFirst(first, last);
     }
-    else if(iPos == iSize + 1)
+    else if(iPos == iSize)
     {
         DeleteLast(first, last);
     }
@@ -221,8 +221,8 @@ void DeleteAtPos(PPNODE first, PPNODE last, int iPos)
         }
         target = temp->next;
 
-        temp->next = temp->next->next;
-        free(target);                               //free(temp->next)
+        temp->next = temp->next->next;                  //temp->next = target->next
+        free(target);                               
     }
     
 }
