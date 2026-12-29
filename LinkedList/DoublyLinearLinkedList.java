@@ -117,14 +117,17 @@ class DoublyLL
         else if(first.next == null)                                 //If LinkedList contains 1 node
         {
             first = null;
-            iCount--;
+
+            System.gc();
         }
         else                                                        //If LinekedList conatins more than 1 node
         {
             first = first.next;                             //$
             first.prev = null;
-            iCount--;
+
+            System.gc();
         }
+        iCount--;
     }
 
     void DeleteLast()
@@ -138,7 +141,8 @@ class DoublyLL
         else if(first.next == null)                                 //If LinkedList contains 1 node
         {
             first = null;
-            iCount--;
+
+            System.gc();
         }
         else                                                        //If LinekedList conatins more than 1 node
         {
@@ -150,8 +154,9 @@ class DoublyLL
             
             temp.next = null;
 
-            iCount--;
+            System.gc();
         }
+        iCount--;
     }
 
     void DeleteAtPos(int iPos)
@@ -186,6 +191,8 @@ class DoublyLL
 
             temp.next = temp.next.next;                             
             temp.next.prev = temp;                          //$
+
+            System.gc();
 
             iCount--;
         }
