@@ -109,13 +109,16 @@ class SinglyLL
         else if(first.next == null)                 //If LinkedList contains 1 node
         {
             first = null;
-            iCount--;
+            
+            System.gc();
         }
         else                                        //If LinkedList contains more than 1 node
         {
             first = first.next;
-            iCount--;
+        
+            System.gc();
         }
+        iCount--;
     }
 
     public void DeleteLast()
@@ -129,7 +132,8 @@ class SinglyLL
         else if(first.next == null)                 //If LinkedList contains 1 node
         {
             first = null;
-            iCount--;
+            
+            System.gc();
         }
         else                                        //If LinkedList contains more than 1 node
         {
@@ -139,8 +143,10 @@ class SinglyLL
                 temp = temp.next;
             }
             temp.next = null;
-            iCount--;
-        }   
+            
+            System.gc();
+        }  
+        iCount--; 
     }
 
     public void DeleteAtPos(int iPos)
@@ -173,6 +179,8 @@ class SinglyLL
             }
             temp.next = temp.next.next;
             iCount--;
+
+            System.gc();
         }
     }
 
