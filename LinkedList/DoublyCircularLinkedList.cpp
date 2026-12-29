@@ -154,8 +154,6 @@ class DoublyCircularLinkedList
 
         void DeleteLast()
         {
-            PNODE temp = NULL;
-
             if((first == NULL) && (last == NULL))                       //If LinkedList is empty
             {
                 return;
@@ -169,14 +167,8 @@ class DoublyCircularLinkedList
             }
             else                                                        //If  LinkedList contains more than 1 node
             {
-                temp = first;
-                while(temp->next != last)
-                {
-                    temp = temp->next;
-                }                            
-
-                delete last;
-                last = temp;
+                last = last->prev;
+                delete last->next;
 
                 iCount--;
                 last->next = first;
