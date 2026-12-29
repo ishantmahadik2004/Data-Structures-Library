@@ -114,15 +114,17 @@ class SinglyCL
         {
             first = null;
             last = null;
-            iCount--;
+
+            System.gc();
         }
         else
         {
             first = first.next;
             last.next = first;
 
-            iCount--;
+            System.gc();
         }
+        iCount--;
     }
 
     void DeleteLast()
@@ -136,7 +138,8 @@ class SinglyCL
         {
             first = null;
             last = null;
-            iCount--;
+            
+            System.gc();
         }
         else
         {
@@ -147,8 +150,10 @@ class SinglyCL
             }
             last = temp;
             last.next = first;
-            iCount--;
+            
+            System.gc();
         }
+        iCount--;
     }
 
     void DeleteAtPos(int iPos)
@@ -183,6 +188,8 @@ class SinglyCL
             temp.next = temp.next.next;
 
             iCount--;
+            
+            System.gc();
         }
     }
 
