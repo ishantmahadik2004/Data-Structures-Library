@@ -92,8 +92,6 @@ void DeleteFirst(PPNODE first, PPNODE last)
 
 void DeleteLast(PPNODE first, PPNODE last)
 {
-    PNODE temp = NULL;
-
     if((*first == NULL) && (*last == NULL))                     //If LinkedList is empty
     {
         return;
@@ -106,14 +104,8 @@ void DeleteLast(PPNODE first, PPNODE last)
     }
     else                                                        //If LinkedList contains more than 1 node
     {
-        temp = *first;
-        while(temp->next != *last)
-        {
-            temp = temp->next;
-        }
-
-        free(*last);
-        *last = temp;
+        *last = (*last)->prev;
+        free((*last)->next);
 
         (*last)->next = *first;
         (*first)->prev = *last;
